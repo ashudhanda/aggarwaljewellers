@@ -11,7 +11,9 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 - Collections — necklace sets, earrings, bangles & kada, rings, 1-gram gold,
   lab-grown diamonds
 - Featured pieces with indicative prices and per-piece WhatsApp enquiry links
-- Today's gold rate cards (22K / 24K gold, silver — indicative, changes daily)
+- Today's gold rate cards (22K / 24K gold, silver — indicative as of
+  29 November 2026: 22K ₹11,720/g, 24K ₹12,786/g, silver ₹158/g; changes
+  daily, update the three `.v` values and the as-of date when rates move)
 - About / trust section (BIS Hallmark, lifetime 50% exchange)
 - Instagram reels section linking out to [@aggarwaljewellerspkl](https://instagram.com/aggarwaljewellerspkl)
 - Customer testimonials and showroom visit info with an embedded map
@@ -29,6 +31,10 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 
 - Skip link ("Skip to main content") jumps to the `<main>` landmark
 - Main navigation is labelled; the trust strip is a labelled section
+- Featured product WhatsApp links and the two showrooms' WhatsApp/Call
+  links each carry a distinct `aria-label` naming the product or showroom,
+  so a screen reader user never hears four identical "Enquire on WhatsApp"
+  links or two identical "WhatsApp" / "Call Now" links
 - Decorative glyphs (✨, ✓, ▶, ☎, •) are hidden from screen readers
 - Footer social links are labelled Instagram and WhatsApp (not "IG"/"WA")
 - Keyboard focus is always visible (gold outline); the mobile menu button
