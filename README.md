@@ -12,7 +12,7 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
   lab-grown diamonds
 - Featured pieces with indicative prices and per-piece WhatsApp enquiry links
 - Today's gold rate cards (22K / 24K gold, silver — indicative as of
-  29 November 2026: 22K ₹11,720/g, 24K ₹12,786/g, silver ₹158/g; changes
+  2 December 2026: 22K ₹11,568/g, 24K ₹12,620/g, silver ₹154/g; changes
   daily, update the three `.v` values and the as-of date when rates move)
 - About / trust section (BIS Hallmark, lifetime 50% exchange)
 - Instagram reels section linking out to [@aggarwaljewellerspkl](https://instagram.com/aggarwaljewellerspkl)
@@ -24,7 +24,8 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 | --- | --- |
 | `index.html` | All page content and structure |
 | `style.css` | All styling, including the mobile layout and reduced-motion rules |
-| `script.js` | Mobile menu toggle (class-based, closes on link click, Escape and tapping outside the menu) |
+| `script.js` | Mobile menu toggle (class-based, closes on link click, Escape, tapping outside the menu, and when keyboard focus leaves it) |
+| `robots.txt` / `sitemap.xml` | Crawler allow-list and the single-page sitemap for the live site |
 | `*.png` | Hero, category, product and showroom images |
 
 ## Accessibility
@@ -48,7 +49,9 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
   button is hidden below 900px so the header fits narrow phones, with the
   floating WhatsApp button covering it instead
 - Structured data (`JewelryStore` JSON-LD) lists both showrooms, opening
-  hours (Tue–Sun 10:30–20:00) and a price range
+  hours (Tue–Sun 10:30–20:00), a price range and a map link per showroom
+- The Instagram reel play glyphs are hidden from screen readers — the
+  link's `aria-label` already names the post, so the ▶ adds nothing
 
 ## Run it locally
 
