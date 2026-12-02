@@ -46,6 +46,19 @@
     }
   });
 
+  // Close the menu when keyboard focus leaves it (e.g. tabbing past the
+  // last link onto page content), so an open menu never lingers behind
+  // focus. Clicks already close it via the handlers above; this covers
+  // the keyboard-only path, where no click fires. Focus moving between
+  // links inside the menu, or back to the toggle button itself, leaves
+  // it open: the button is the way back in.
+  m.addEventListener('focusout', function (e) {
+    if (m.classList.contains('open') &&
+        !m.contains(e.relatedTarget) && e.relatedTarget !== btn) {
+      setOpen(false);
+    }
+  });
+
   // Keep keyboard focus inside the open menu: Tab from the last menu link
   // wraps back to the toggle, and Shift+Tab from the toggle wraps to the
   // last link, so focus never lands on page content hidden behind the
