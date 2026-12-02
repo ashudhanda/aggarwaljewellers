@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashudhanda.github.io/aggarwaljewellers/sitemap.xml
