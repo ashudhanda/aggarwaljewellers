@@ -90,6 +90,9 @@
 }
 </script>
 <link rel="stylesheet" href="style.css" />
+<!-- Preconnect so the lazy-loaded Google Maps embed in the Visit section
+     starts its handshake early instead of after the iframe is reached. -->
+<link rel="preconnect" href="https://www.google.com" />
 <!-- Without JavaScript the mobile menu can never open (it is display:none
      until script.js adds .open), so show it as a static list under the
      header instead and hide the dead toggle button. -->
