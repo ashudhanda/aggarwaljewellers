@@ -12,7 +12,7 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
   lab-grown diamonds
 - Featured pieces with indicative prices and per-piece WhatsApp enquiry links
 - Today's gold rate cards (22K / 24K gold, silver — indicative as of
-  2 December 2026: 22K ₹11,568/g, 24K ₹12,620/g, silver ₹154/g; changes
+  6 December 2026: 22K ₹12,115/g, 24K ₹13,215/g, silver ₹175/g; changes
   daily, update the three `.v` values and the as-of date when rates move)
 - About / trust section (BIS Hallmark, lifetime 50% exchange)
 - Instagram reels section linking out to [@aggarwaljewellerspkl](https://instagram.com/aggarwaljewellerspkl)
