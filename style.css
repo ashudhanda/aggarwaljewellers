@@ -113,7 +113,7 @@ section{padding:78px 0}
 /* ===== About ===== */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .about-img{border-radius:16px;overflow:hidden;border:1px solid var(--border)}
-.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img img{width:100%;object-fit:cover}
 .about h2{font-size:34px;margin:14px 0 18px}
 .about p{color:#5b554c;margin-bottom:16px;font-size:16.5px}
 .about ul{list-style:none;display:grid;gap:12px;margin-top:8px}
@@ -150,7 +150,10 @@ section{padding:78px 0}
 .mini.wa{background:#25D366;color:#fff}
 .mini.call{background:var(--deep);color:#f4ecd9}
 .map{border-radius:16px;overflow:hidden;border:1px solid var(--gold-line);min-height:340px;background:#e9e3d6;position:relative}
-.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+/* height:100% is deliberately absent here: .map has no definite height
+   (only min-height), so a percentage height would compute to auto anyway;
+   the iframe's own min-height:340px governs its height. */
+.map iframe{width:100%;min-height:340px;border:0;display:block}
 
 /* ===== Footer ===== */
 footer{background:var(--deep);color:#cfc6b1;padding:56px 0 26px;font-size:14.5px}
