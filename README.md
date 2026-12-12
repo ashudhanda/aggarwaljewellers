@@ -12,7 +12,7 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
   lab-grown diamonds
 - Featured pieces with indicative prices and per-piece WhatsApp enquiry links
 - Today's gold rate cards (22K / 24K gold, silver — indicative as of
-  9 December 2026: 22K ₹12,024/g, 24K ₹13,117/g, silver ₹175/g; changes
+  12 December 2026: 22K ₹11,875/g, 24K ₹12,953/g, silver ₹170/g; changes
   daily, update the three `.v` values and the as-of date when rates move)
 - About / trust section (BIS Hallmark, lifetime 50% exchange)
 - Instagram reels section linking out to [@aggarwaljewellerspkl](https://instagram.com/aggarwaljewellerspkl)
@@ -24,7 +24,7 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 | --- | --- |
 | `index.html` | All page content and structure |
 | `style.css` | All styling, including the mobile layout and reduced-motion rules |
-| `script.js` | Mobile menu toggle (class-based, closes on link click, Escape, tapping outside the menu, and when keyboard focus leaves it) |
+| `script.js` | Mobile menu toggle (class-based, closes on link click, Escape, tapping outside the menu, and when keyboard focus leaves it or tabs past the toggle) |
 | `robots.txt` / `sitemap.xml` | Crawler allow-list and the single-page sitemap for the live site |
 | `*.png` | Hero, category, product and showroom images |
 
@@ -40,7 +40,7 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 - Footer social links are labelled Instagram and WhatsApp (not "IG"/"WA")
 - Keyboard focus is always visible (gold outline); the mobile menu button
   announces "Close menu" while the menu is open
-- Hero image is prioritised with `fetchpriority="high"`; all other images
+- Hero image is preloaded with `fetchpriority="high"`; all other images
   are lazy-loaded
 - Reduced-motion rules switch off smooth scrolling and hover animations
 - Anchored sections clear the 76px sticky header (`scroll-margin-top: 92px`)
@@ -51,7 +51,10 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 - Structured data (`JewelryStore` JSON-LD) lists both showrooms, opening
   hours (Tue–Sun 10:30–20:00), a price range and a map link per showroom
 - The Instagram reel play glyphs are hidden from screen readers — the
-  link's `aria-label` already names the post, so the ▶ adds nothing
+  link's `aria-label` already names the post and that it opens in a new
+  tab, so the ▶ adds nothing
+- The embedded map queries the full SCO 285 address (not just Sector 20)
+  and carries a visible gold focus ring for keyboard users
 
 ## Run it locally
 
