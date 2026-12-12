@@ -59,6 +59,17 @@
     }
   });
 
+  // The toggle sits after the menu in the DOM, so tabbing forward from
+  // it leaves the header entirely and the menu's own focusout above
+  // never fires. Close the menu then too, unless focus is wrapping
+  // back into the menu (Shift+Tab trap below).
+  btn.addEventListener('focusout', function (e) {
+    if (m.classList.contains('open') &&
+        !m.contains(e.relatedTarget) && e.relatedTarget !== btn) {
+      setOpen(false);
+    }
+  });
+
   // Keep keyboard focus inside the open menu: Tab from the last menu link
   // wraps back to the toggle, and Shift+Tab from the toggle wraps to the
   // last link, so focus never lands on page content hidden behind the
