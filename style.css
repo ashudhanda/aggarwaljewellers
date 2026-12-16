@@ -116,7 +116,9 @@ section{padding:78px 0}
 /* ===== About ===== */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .about-img{border-radius:16px;overflow:hidden;border:1px solid var(--border)}
-.about-img img{width:100%;object-fit:cover}
+/* No object-fit here: the image height follows its aspect ratio
+   (global img rule), so there is no box for object-fit to crop into. */
+.about-img img{width:100%}
 .about h2{font-size:34px;margin:14px 0 18px}
 .about p{color:#5b554c;margin-bottom:16px;font-size:16.5px}
 .about ul{list-style:none;display:grid;gap:12px;margin-top:8px}
@@ -207,7 +209,8 @@ footer{background:var(--deep);color:#cfc6b1;padding:56px 0 26px;font-size:14.5px
   section{padding:56px 0}
 }
 @media(max-width:520px){
-  .cat-grid{grid-template-columns:1fr 1fr;gap:14px}
+  /* Columns stay repeat(2,1fr) from the 900px query; only the gap tightens. */
+  .cat-grid{gap:14px}
   .hero h1{font-size:32px}
 }
 
