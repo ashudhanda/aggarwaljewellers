@@ -17,6 +17,15 @@
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
   }
 
+  // Event targets are usually Elements, but a click can land on a node
+  // without closest() (e.g. the document itself). Guard every lookup so
+  // a stray target can never throw and kill the menu handlers.
+  function closest(target, selector) {
+    return target && typeof target.closest === 'function'
+      ? target.closest(selector)
+      : null;
+  }
+
   btn.addEventListener('click', function () {
     setOpen(!m.classList.contains('open'));
   });
@@ -27,7 +36,7 @@
   // handler above, and menu links close the menu via the handler below.
   document.addEventListener('click', function (e) {
     if (m.classList.contains('open') &&
-        !e.target.closest('.menu') && !e.target.closest('.hamburger')) {
+        !closest(e.target, '.menu') && !closest(e.target, '.hamburger')) {
       setOpen(false);
     }
   });
@@ -35,7 +44,7 @@
   // Close the menu once a destination is chosen, so the user lands on the
   // section instead of staring at an open overlay.
   m.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setOpen(false);
+    if (closest(e.target, 'a')) setOpen(false);
   });
 
   // Escape closes the menu and returns focus to the toggle button.
