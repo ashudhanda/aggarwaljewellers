@@ -24,7 +24,7 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 | --- | --- |
 | `index.html` | All page content and structure |
 | `style.css` | All styling, including the mobile layout and reduced-motion rules |
-| `script.js` | Mobile menu toggle (class-based, closes on link click, Escape, tapping outside the menu, and when keyboard focus leaves it or tabs past the toggle) |
+| `script.js` | Mobile menu toggle (class-based, closes on link click, Escape, tapping outside the menu, hash navigation such as Back/Forward, and when keyboard focus leaves it or tabs past the toggle); footer copyright year |
 | `robots.txt` / `sitemap.xml` | Crawler allow-list and the single-page sitemap for the live site |
 | `*.png` | Hero, category, product and showroom images |
 
@@ -48,13 +48,25 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
   (a `<noscript>` rule shows it as a static list); the header WhatsApp
   button is hidden below 900px so the header fits narrow phones, with the
   floating WhatsApp button covering it instead
-- Structured data (`JewelryStore` JSON-LD) lists both showrooms, opening
-  hours (Tue–Sun 10:30–20:00), a price range and a map link per showroom
+- Structured data (`JewelryStore` JSON-LD) lists both showrooms with
+  their own opening hours (Tue–Sun 10:30–20:00), a price range, a map
+  link per showroom, and the site image and logo
 - The Instagram reel play glyphs are hidden from screen readers — the
   link's `aria-label` already names the post and that it opens in a new
   tab, so the ▶ adds nothing
 - The embedded map queries the full SCO 285 address (not just Sector 20)
   and carries a visible gold focus ring for keyboard users
+- Every link that opens a new tab says so in its accessible name, and
+  the gold-rate "/g" abbreviation is hidden from screen readers (each
+  card already spells out "per gram")
+- The brand in the header and footer links back to the top of the page;
+  showroom addresses use `<address>` with `<time>` opening hours
+- Forced-colors (Windows High Contrast) rules give the WhatsApp buttons
+  a system-colour border so they stay visible when backgrounds are
+  stripped, and a print stylesheet drops the floating chrome so the
+  address and hours print cleanly
+- The footer copyright year updates itself via `script.js` (the printed
+  year is the no-JavaScript fallback)
 
 ## Run it locally
 
