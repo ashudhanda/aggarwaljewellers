@@ -78,19 +78,36 @@
   // Keep keyboard focus inside the open menu: Tab from the last menu link
   // wraps back to the toggle, and Shift+Tab from the toggle wraps to the
   // last link, so focus never lands on page content hidden behind the
-  // open overlay. Only active while the menu is open.
+  // open overlay. Only active while the menu is open. The link list is
+  // static markup, so it is collected once instead of on every Tab press.
+  var menuLinks = Array.prototype.slice.call(m.querySelectorAll('a'));
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab' || !m.classList.contains('open')) return;
-    var focusables = [btn].concat(Array.prototype.slice.call(m.querySelectorAll('a')));
+    var focusables = [btn].concat(menuLinks);
     var first = focusables[0];
     var last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    var idx = focusables.indexOf(document.activeElement);
+    if (idx === -1) {
+      // Focus is outside the menu entirely (e.g. on <body> after tapping
+      // the menu's padding): pull it back in instead of letting Tab walk
+      // onto page content hidden behind the open overlay.
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && idx === 0) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && idx === focusables.length - 1) {
       e.preventDefault();
       first.focus();
     }
+  });
+
+  // Hash navigation that bypasses the menu links (browser Back/Forward,
+  // or the brand link jumping to #main) fires no click inside the menu,
+  // so close the overlay explicitly or it would keep covering the section
+  // the user just navigated to.
+  window.addEventListener('hashchange', function () {
+    if (m.classList.contains('open')) setOpen(false);
   });
 
   // If the viewport grows past the mobile breakpoint (900px, see the
