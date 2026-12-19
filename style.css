@@ -32,7 +32,9 @@ iframe:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .topbar b{color:#f0d488}
 
 /* ===== Header ===== */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+/* -webkit- prefix first: Safari before 18 only honours the prefixed
+   spelling, and without it the sticky header loses its blur there. */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;flex-direction:column;line-height:1}
 .brand .name{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:.02em}
@@ -149,7 +151,10 @@ section{padding:78px 0}
 .stores{display:grid;gap:18px;margin-top:24px}
 .store{background:#fff;border:1px solid var(--gold-line);border-radius:12px;padding:20px 22px}
 .store h3{font-size:18px;margin-bottom:6px}
-.store p{color:#5b554c;font-size:14.5px;line-height:1.6}
+/* The showroom address is an <address> element; the p selector stays so
+   this rule also covers the markup until the address change lands.
+   font-style:normal cancels the UA's italic default for <address>. */
+.store p,.store address{color:#5b554c;font-size:14.5px;line-height:1.6;font-style:normal}
 .store .row{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
 .mini{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:8px}
 .mini.wa{background:#25D366;color:#fff}
@@ -212,6 +217,29 @@ footer{background:var(--deep);color:#cfc6b1;padding:56px 0 26px;font-size:14.5px
   /* Columns stay repeat(2,1fr) from the 900px query; only the gap tightens. */
   .cat-grid{gap:14px}
   .hero h1{font-size:32px}
+}
+
+/* ===== Forced colors (Windows High Contrast) ===== */
+/* Forced-colors mode strips author backgrounds and shadows, which would
+   leave the green WhatsApp buttons borderless against the page. A
+   ButtonText border keeps every call-to-action visibly bounded, and the
+   focus ring switches to the system Highlight colour. */
+@media (forced-colors: active){
+  .btn-wa,.card .wa,.mini.wa,.mini.call,.nav-cta,.fab{border:1px solid ButtonText}
+  .fab{box-shadow:none}
+  :focus-visible{outline-color:Highlight}
+}
+
+/* ===== Print ===== */
+/* Customers print this page for the address and hours: drop the floating
+   and interactive chrome, unstick the header, keep cards whole across
+   page breaks, and tighten section spacing so it fits fewer pages. */
+@media print{
+  .topbar,.menu,.nav-cta,.hamburger,.fab,.map,.hero-badge{display:none}
+  header{position:static}
+  section{padding:24px 0}
+  .card,.tst,.store,.rate-card,.cat{break-inside:avoid}
+  .hero-grid{min-height:auto}
 }
 
 /* ===== Reduced motion ===== */
