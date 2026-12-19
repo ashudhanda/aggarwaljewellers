@@ -124,3 +124,13 @@
     else if (mq.addListener) mq.addListener(onViewportChange);
   }
 })();
+
+// Footer copyright year: keep it current without a yearly edit. The
+// markup ships the current year as the no-JavaScript fallback; this only
+// corrects it once the calendar moves on. Kept in its own IIFE so it
+// still runs on a page where the menu elements are absent.
+(function () {
+  'use strict';
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
