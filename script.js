@@ -75,15 +75,18 @@
   // back into the menu (Shift+Tab trap below).
   btn.addEventListener('focusout', closeIfFocusLeft);
 
-  // Keep keyboard focus inside the open menu: Tab from the last menu link
-  // wraps back to the toggle, and Shift+Tab from the toggle wraps to the
-  // last link, so focus never lands on page content hidden behind the
-  // open overlay. Only active while the menu is open. The link list is
-  // static markup, so it is collected once instead of on every Tab press.
+  // Keep keyboard focus inside the open menu, so it never lands on page
+  // content hidden behind the open overlay. The toggle sits after the
+  // menu in the DOM, so natural tab order is links first, toggle last:
+  // Tab from the toggle wraps to the first link and Shift+Tab from the
+  // first link wraps to the toggle, while the other two ends already
+  // move between link and toggle on their own. Only active while the
+  // menu is open. The link list is static markup, so it is collected
+  // once instead of on every Tab press.
   var menuLinks = Array.prototype.slice.call(m.querySelectorAll('a'));
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab' || !m.classList.contains('open')) return;
-    var focusables = [btn].concat(menuLinks);
+    var focusables = menuLinks.concat(btn);
     var first = focusables[0];
     var last = focusables[focusables.length - 1];
     var idx = focusables.indexOf(document.activeElement);
