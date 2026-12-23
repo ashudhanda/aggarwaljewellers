@@ -151,10 +151,8 @@ section{padding:78px 0}
 .stores{display:grid;gap:18px;margin-top:24px}
 .store{background:#fff;border:1px solid var(--gold-line);border-radius:12px;padding:20px 22px}
 .store h3{font-size:18px;margin-bottom:6px}
-/* The showroom address is an <address> element; the p selector stays so
-   this rule also covers the markup until the address change lands.
-   font-style:normal cancels the UA's italic default for <address>. */
-.store p,.store address{color:#5b554c;font-size:14.5px;line-height:1.6;font-style:normal}
+/* font-style:normal cancels the UA's italic default for <address>. */
+.store address{color:#5b554c;font-size:14.5px;line-height:1.6;font-style:normal}
 .store .row{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
 .mini{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:8px}
 .mini.wa{background:#25D366;color:#fff}
