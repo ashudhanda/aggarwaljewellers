@@ -26,6 +26,8 @@ Live site: <https://ashudhanda.github.io/aggarwaljewellers/>
 | `style.css` | All styling, including the mobile layout and reduced-motion rules |
 | `script.js` | Mobile menu toggle (class-based, closes on link click, Escape, tapping outside the menu, hash navigation such as Back/Forward, and when keyboard focus leaves it or tabs past the toggle); footer copyright year |
 | `robots.txt` / `sitemap.xml` | Crawler allow-list and the single-page sitemap for the live site |
+| `favicon.svg` | Browser-tab icon (gold "A" on the dark brand colour) |
+| `og-image.jpg` | 1200×630 social-share preview image (`og:image` / `twitter:image`) |
 | `*.png` | Hero, category, product and showroom images |
 
 ## Accessibility
