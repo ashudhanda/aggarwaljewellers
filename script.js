@@ -47,9 +47,11 @@
     if (closest(e.target, 'a')) setOpen(false);
   });
 
-  // Escape closes the menu and returns focus to the toggle button.
+  // Escape closes the menu and returns focus to the toggle button. An
+  // Escape that cancels an IME composition is aimed at the input method,
+  // not the menu, so it leaves the menu and focus where they are.
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && m.classList.contains('open')) {
+    if (e.key === 'Escape' && !e.isComposing && m.classList.contains('open')) {
       setOpen(false);
       btn.focus();
     }
