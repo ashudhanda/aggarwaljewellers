@@ -137,5 +137,13 @@
 (function () {
   'use strict';
   var yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  if (yearEl) {
+    var printedYear = parseInt(yearEl.textContent, 10);
+    var currentYear = new Date().getFullYear();
+    // Only move the year forward: a visitor clock set to an earlier year
+    // should not make the footer go backwards from the printed year.
+    if (!isFinite(printedYear) || currentYear > printedYear) {
+      yearEl.textContent = String(currentYear);
+    }
+  }
 })();
